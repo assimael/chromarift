@@ -112,7 +112,7 @@ export class Iris extends Phaser.Physics.Arcade.Sprite {
     this.aura.setPosition(this.x, this.y);
     this.aura.setTint(auraColor);
     this.aura.setScale(pulse);
-    this.aura.setAlpha(this.grayMode ? 0.12 : 0.3 + saturation * 0.45);
+    this.aura.setAlpha(this.grayMode ? 0.12 : 0.45 + saturation * 0.4);
 
     this.drawSaturationRing(saturation, auraColor, delta);
   }

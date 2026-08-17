@@ -230,6 +230,8 @@ export function loadDomain(
         source.setData("color", color);
         source.setData("ready", true);
         source.refreshBody();
+        // halo d'absorption généreux : Iris absorbe par simple contact
+        (source.body as Phaser.Physics.Arcade.StaticBody).setSize(64, 120);
         scene.tweens.add({
           targets: source,
           scaleY: 1.08,

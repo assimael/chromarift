@@ -61,6 +61,11 @@ export const POST_PIPELINES = {
   RefractionPostFX,
 };
 
+/** `?nofx` désactive les shaders : mode de secours pour machines sans GPU. */
+const FX_DISABLED =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).has("nofx");
+
 export function isWebGL(scene: Phaser.Scene): boolean {
-  return scene.game.renderer.type === Phaser.WEBGL;
+  return !FX_DISABLED && scene.game.renderer.type === Phaser.WEBGL;
 }

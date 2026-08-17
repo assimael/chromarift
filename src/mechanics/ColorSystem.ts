@@ -40,7 +40,7 @@ export class ColorSystem extends Phaser.Events.EventEmitter {
 
   /** Couleur composite de l'aura (blanc quand Iris est vide → lumière nue). */
   auraColor(): number {
-    if (this.slots.length === 0) return COLORS.gray.hex;
+    if (this.slots.length === 0) return COLORS.white.hex;
     return blendColors(this.slots.map((slot) => COLORS[slot.key].hex));
   }
 

@@ -30,7 +30,7 @@ export class StoryManager {
     const height = scene.scale.height;
 
     this.bg = scene.add
-      .rectangle(0, 0, Math.min(880, width - 80), 96, 0x0a0710, 0.72)
+      .rectangle(0, 0, Math.min(880, width - 80), 78, 0x0a0710, 0.6)
       .setStrokeStyle(1, 0xffffff, 0.16);
     this.text = scene.add
       .text(0, 0, "", {
@@ -43,7 +43,7 @@ export class StoryManager {
       .setOrigin(0.5);
 
     this.panel = scene.add
-      .container(width / 2, height - 92, [this.bg, this.text])
+      .container(width / 2, height - 62, [this.bg, this.text])
       .setDepth(900)
       .setScrollFactor(0)
       .setAlpha(0);
