@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHROMARIFT — Le Tisserand de Spectres</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #07060a;
+        overflow: hidden;
+        font-family: "Raleway", sans-serif;
+      }
+
+      #game {
+        width: 100vw;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      canvas {
+        display: block;
+      }
+
+      /* Main Menu Overlay */
+      #main-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        background: linear-gradient(135deg, #0a0a12 0%, #1a1a2e 50%, #0a0a12 100%);
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+
+      #main-menu.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Animated Background */
+      .menu-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .menu-background::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+        animation: gradientMove 20s ease infinite;
+      }
+
+      @keyframes gradientMove {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(2%, 2%) rotate(90deg); }
+        50% { transform: translate(0, 4%) rotate(180deg); }
+        75% { transform: translate(-2%, 2%) rotate(270deg); }
+      }
+
+      /* Floating Particles */
+      .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: float 15s infinite;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Title Styling */
+      .game-title {
+        font-family: 'Cinzel', serif;
+        font-size: 4rem;
+        font-weight: 700;
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 0 20px rgba(99, 102, 241, 0.8),
+                     0 0 40px rgba(99, 102, 241, 0.4),
+                     0 0 60px rgba(99, 102, 241, 0.2);
+        animation: titleGlow 3s ease-in-out infinite alternate;
+        letter-spacing: 0.2em;
+      }
+
+      .game-subtitle {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        margin-bottom: 3rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+
+      @keyframes titleGlow {
+        from {
+          text-shadow: 0 0 20px rgba(99, 102, 241, 0.8),
+                       0 0 40px rgba(99, 102, 241, 0.4),
+                       0 0 60px rgba(99, 102, 241, 0.2);
+        }
+        to {
+          text-shadow: 0 0 30px rgba(168, 85, 247, 0.8),
+                       0 0 50px rgba(168, 85, 247, 0.4),
+                       0 0 70px rgba(168, 85, 247, 0.2);
+        }
+      }
+
+      /* Menu Buttons */
+      .menu-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .menu-btn {
+        position: relative;
+        padding: 1rem 3rem;
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+        border: 2px solid rgba(99, 102, 241, 0.5);
+        border-radius: 50px;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        backdrop-filter: blur(10px);
+        min-width: 250px;
+        text-align: center;
+      }
+
+      .menu-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .menu-btn:hover {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(168, 85, 247, 0.4));
+        border-color: rgba(168, 85, 247, 0.8);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .menu-btn:hover::before {
+        left: 100%;
+      }
+
+      .menu-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .menu-btn.primary {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(168, 85, 247, 0.6));
+        border-color: rgba(168, 85, 247, 0.8);
+      }
+
+      .menu-btn.primary:hover {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(168, 85, 247, 0.8));
+        box-shadow: 0 10px 40px rgba(168, 85, 247, 0.4);
+      }
+
+      /* Controls Info */
+      .controls-info {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        text-align: center;
+        line-height: 1.6;
+        font-family: 'Raleway', sans-serif;
+      }
+
+      .controls-info span {
+        margin: 0 0.5rem;
+        padding: 0.3rem 0.6rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        font-weight: 600;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .game-title {
+          font-size: 2.5rem;
+        }
+
+        .game-subtitle {
+          font-size: 1rem;
+        }
+
+        .menu-btn {
+          padding: 0.8rem 2rem;
+          font-size: 1rem;
+          min-width: 200px;
+        }
+
+        .controls-info {
+          font-size: 0.75rem;
+          bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Menu Overlay -->
+    <div id="main-menu">
+      <div class="menu-background"></div>
+      <div class="particles" id="particles"></div>
+      
+      <h1 class="game-title">CHROMARIFT</h1>
+      <p class="game-subtitle">Le Tisserand de Spectres</p>
+      
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="start-btn">Commencer</button>
+        <button class="menu-btn" id="controls-btn">Contrôles</button>
+        <button class="menu-btn" id="about-btn">À Propos</button>
+      </div>
+      
+      <div class="controls-info">
+        <span>ENTREE</span> Démarrer
+        <span>FLÈCHES</span> Déplacer
+        <span>ESPACE</span> Sauter
+        <span>E</span> Absorber
+        <span>CLIC</span> Projeter
+      </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game" style="display: none;"></div>
+
+    <script>
+      // Create floating particles
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+
+      // Menu functionality
+      const mainMenu = document.getElementById('main-menu');
+      const startBtn = document.getElementById('start-btn');
+      const controlsBtn = document.getElementById('controls-btn');
+      const aboutBtn = document.getElementById('about-btn');
+      const gameContainer = document.getElementById('game');
+      let gameLoaded = false;
+
+      function loadGame() {
+        if (!gameLoaded) {
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.crossOrigin = true;
+          script.src = './assets/index-WydYT3af.js';
+          document.body.appendChild(script);
+          gameLoaded = true;
+        }
+        gameContainer.style.display = 'block';
+      }
+
+      startBtn.addEventListener('click', () => {
+        mainMenu.classList.add('hidden');
+        loadGame();
+      });
+
+      controlsBtn.addEventListener('click', () => {
+        alert('Contrôles:\n\nENTREE - Démarrer\nFLÈCHES - Déplacer\nESPACE - Sauter\nE - Absorber les couleurs\nCLIC GAUCHE - Projeter les couleurs\nQ - Mélanger les couleurs\nR - Se vider\n1/2/3 - Choisir un slot\nM - Activer/Désactiver le son');
+      });
+
+      aboutBtn.addEventListener('click', () => {
+        alert('CHROMARIFT - Le Tisserand de Spectres\n\nUn jeu d\'aventure où vous devez manipuler les couleurs pour survivre dans un monde en déclin.\n\nDéveloppé avec Phaser.js');
+      });
+
+      // Allow starting with Enter key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !mainMenu.classList.contains('hidden')) {
+          mainMenu.classList.add('hidden');
+          loadGame();
+        }
+      });
+    </script>
+  </body>
+</html>

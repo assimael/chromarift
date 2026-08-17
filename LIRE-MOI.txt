@@ -1,0 +1,11 @@
+CHROMARIFT — build statique
+
+Ce dossier doit etre servi par un petit serveur HTTP (les modules JS ne se chargent pas en file://).
+
+  npx serve .        # ou:  python3 -m http.server 8000
+
+Puis ouvre http://localhost:3000 (ou :8000).
+Machine sans GPU / ca rame ? ajoute ?nofx a l URL.
+
+Controles : clic ou ENTREE demarrer, fleches deplacer, ESPACE sauter,
+E ou contact absorber, clic gauche projeter, Q melanger, R se vider, 1/2/3 slots, M son.
