@@ -29,12 +29,13 @@ export class ColorGuardian extends Phaser.Physics.Arcade.Image {
     this.label = label;
     this.setDepth(24);
     this.setTint(COLORS.gray.hex);
+    this.setScale(0.7);
     this.setBlendMode(Phaser.BlendModes.NORMAL);
 
     const body = this.body as Phaser.Physics.Arcade.Body;
     body.setAllowGravity(false);
     body.setImmovable(true);
-    body.setCircle(62, 8, 8);
+    body.setCircle(90, 15, 15);
 
     this.pulses = scene.physics.add.group({ allowGravity: false });
 

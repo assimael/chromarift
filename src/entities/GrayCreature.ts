@@ -25,6 +25,7 @@ export class GrayCreature extends Phaser.Physics.Arcade.Image {
     this.label = label;
     this.setDepth(22);
     this.setTint(COLORS.gray.hex);
+    this.setScale(0.33);
     this.setOrigin(0.5, 1);
     this.refreshBody();
   }
