@@ -1,0 +1,100 @@
+{
+  "id": "scarlet",
+  "name": "ÉCARLATE",
+  "subtitle": "Domaine I — la lave cristallisée",
+  "next": "amber",
+  "width": 4900,
+  "height": 900,
+  "spawn": { "x": 140, "y": 760 },
+  "sky": ["#2b0a1c", "#7a1330"],
+  "accent": "#ff2d55",
+  "tonic": 110,
+  "musicMode": "tribal",
+  "gray": { "startX": -500, "speed": 23, "pressure": 1 },
+  "objects": [
+    { "type": "platform", "x": 0, "y": 840, "w": 4900, "h": 60 },
+
+    { "type": "story", "x": 180, "y": 760, "id": "scarlet_intro" },
+    { "type": "source", "x": 320, "y": 795, "color": "red" },
+
+    {
+      "type": "platform",
+      "x": 600,
+      "y": 780,
+      "w": 150,
+      "h": 22,
+      "accepts": "red",
+      "effect": "rise",
+      "rise": 250,
+      "label": "Plateforme éteinte"
+    },
+    { "type": "wall", "x": 860, "y": 600, "w": 40, "h": 240 },
+    { "type": "platform", "x": 900, "y": 600, "w": 280, "h": 20 },
+    { "type": "source", "x": 1010, "y": 555, "color": "blue" },
+    { "type": "story", "x": 660, "y": 760, "id": "scarlet_lift" },
+
+    { "type": "wall", "x": 1520, "y": 460, "w": 40, "h": 320 },
+    {
+      "type": "creature",
+      "x": 1541,
+      "y": 812,
+      "accepts": "blue",
+      "effect": "liquefy",
+      "label": "Salamandre figée"
+    },
+    { "type": "story", "x": 1380, "y": 780, "id": "scarlet_creature" },
+
+    { "type": "source", "x": 1720, "y": 795, "color": "yellow" },
+    { "type": "source", "x": 1830, "y": 795, "color": "blue" },
+    { "type": "story", "x": 1900, "y": 780, "id": "scarlet_mix" },
+    {
+      "type": "wall",
+      "x": 2200,
+      "y": 380,
+      "w": 44,
+      "h": 460,
+      "accepts": "green",
+      "effect": "vine",
+      "label": "Paroi de basalte"
+    },
+
+    { "type": "source", "x": 2450, "y": 795, "color": "red" },
+    { "type": "source", "x": 2530, "y": 795, "color": "blue" },
+    { "type": "story", "x": 2650, "y": 780, "id": "scarlet_prism" },
+    { "type": "prism", "x": 2800, "y": 806, "spin": -1 },
+    { "type": "prism", "x": 2800, "y": 560, "spin": -1 },
+    { "type": "lock", "x": 2985, "y": 560, "color": "violet", "group": "gateA" },
+    { "type": "gate", "x": 3050, "y": 480, "w": 40, "h": 360, "group": "gateA" },
+
+    { "type": "source", "x": 3160, "y": 795, "color": "red" },
+    { "type": "source", "x": 3240, "y": 795, "color": "yellow" },
+    { "type": "story", "x": 3330, "y": 780, "id": "scarlet_blast" },
+    {
+      "type": "brittle",
+      "x": 3450,
+      "y": 540,
+      "w": 44,
+      "h": 300,
+      "accepts": "orange",
+      "effect": "shatter",
+      "label": "Cristal fissuré"
+    },
+    { "type": "membrane", "x": 3640, "y": 540, "w": 30, "h": 300 },
+    { "type": "story", "x": 3560, "y": 780, "id": "scarlet_membrane" },
+
+    { "type": "source", "x": 3900, "y": 795, "color": "red" },
+    { "type": "source", "x": 3990, "y": 795, "color": "yellow" },
+    { "type": "source", "x": 4080, "y": 795, "color": "blue" },
+    { "type": "platform", "x": 4180, "y": 660, "w": 160, "h": 20 },
+    { "type": "platform", "x": 4520, "y": 660, "w": 160, "h": 20 },
+    { "type": "story", "x": 4210, "y": 780, "id": "scarlet_guardian" },
+    {
+      "type": "guardian",
+      "x": 4400,
+      "y": 480,
+      "sequence": ["red", "yellow", "blue"],
+      "label": "IGNIS, Gardien Écarlate"
+    },
+    { "type": "exit", "x": 4800, "y": 790 }
+  ]
+}

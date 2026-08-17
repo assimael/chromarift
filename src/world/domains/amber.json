@@ -1,0 +1,65 @@
+{
+  "id": "amber",
+  "name": "AMBRE",
+  "subtitle": "Domaine II — le désert de sable doré",
+  "next": "sapphire",
+  "width": 3000,
+  "height": 900,
+  "spawn": { "x": 130, "y": 760 },
+  "sky": ["#2a1705", "#c47a12"],
+  "accent": "#ff9c1a",
+  "tonic": 130.81,
+  "musicMode": "aerial",
+  "gray": { "startX": -400, "speed": 27, "pressure": 1.15 },
+  "objects": [
+    { "type": "platform", "x": 0, "y": 840, "w": 3000, "h": 60 },
+    { "type": "story", "x": 190, "y": 760, "id": "amber_intro" },
+
+    { "type": "source", "x": 300, "y": 795, "color": "yellow" },
+    { "type": "source", "x": 380, "y": 795, "color": "blue" },
+    {
+      "type": "wall",
+      "x": 700,
+      "y": 400,
+      "w": 44,
+      "h": 440,
+      "accepts": "green",
+      "effect": "vine",
+      "label": "Dune pétrifiée"
+    },
+
+    { "type": "source", "x": 900, "y": 795, "color": "red" },
+    { "type": "source", "x": 980, "y": 795, "color": "blue" },
+    { "type": "prism", "x": 1200, "y": 806, "spin": 1 },
+    { "type": "prism", "x": 1200, "y": 520, "spin": -1 },
+    { "type": "lock", "x": 1420, "y": 520, "color": "violet", "group": "gateB" },
+    { "type": "gate", "x": 1500, "y": 480, "w": 40, "h": 360, "group": "gateB" },
+    { "type": "story", "x": 1100, "y": 780, "id": "amber_prism" },
+
+    { "type": "source", "x": 1620, "y": 795, "color": "red" },
+    { "type": "source", "x": 1700, "y": 795, "color": "yellow" },
+    {
+      "type": "brittle",
+      "x": 1950,
+      "y": 560,
+      "w": 44,
+      "h": 280,
+      "accepts": "orange",
+      "effect": "shatter",
+      "label": "Verre de désert"
+    },
+    { "type": "membrane", "x": 2120, "y": 560, "w": 30, "h": 280 },
+
+    { "type": "source", "x": 2300, "y": 795, "color": "red" },
+    { "type": "source", "x": 2380, "y": 795, "color": "yellow" },
+    { "type": "platform", "x": 2480, "y": 640, "w": 150, "h": 20 },
+    {
+      "type": "guardian",
+      "x": 2700,
+      "y": 470,
+      "sequence": ["yellow", "orange"],
+      "label": "SOLARA, Gardienne d'Ambre"
+    },
+    { "type": "exit", "x": 2930, "y": 790 }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "fragments": {
+    "scarlet_intro": [
+      "Je m'appelle IRIS. J'étais sept couleurs, autrefois.",
+      "Touche une fleur de lumière pour l'absorber (E ou simple contact)."
+    ],
+    "scarlet_lift": [
+      "Cette plateforme a oublié qu'elle brûlait.",
+      "Projette l'Écarlate dessus (clic gauche) : le feu se souviendra."
+    ],
+    "scarlet_creature": [
+      "Une salamandre, figée en plein cri.",
+      "Le Saphir la rendra liquide — elle coulera hors du passage."
+    ],
+    "scarlet_mix": [
+      "Deux couleurs dans mes mains : je peux les tisser (Q).",
+      "Aurore et Saphir donnent l'Émeraude, et l'Émeraude fait pousser la pierre."
+    ],
+    "scarlet_prism": [
+      "Écarlate et Saphir se replient en Violet : une faille courte.",
+      "Un faisceau dévié par un prisme perd son pouvoir de faille — mais il ouvre les serrures.",
+      "Clique un prisme pour le faire tourner."
+    ],
+    "scarlet_blast": [
+      "Écarlate et Aurore : l'Ambre explose de chaleur.",
+      "Elle brise le cristal fissuré, et repousse le Gris de quelques pas."
+    ],
+    "scarlet_membrane": [
+      "Une membrane grise. Rien de coloré ne passe ici.",
+      "Relâche tout (R) : deviens Gris. Invisible, translucide — et sans défense."
+    ],
+    "scarlet_guardian": [
+      "IGNIS dort depuis trop longtemps.",
+      "Réveille-le dans l'ordre exact : Écarlate, Aurore, Saphir."
+    ],
+    "amber_intro": [
+      "Le sable garde la mémoire des couleurs mieux que les vivants.",
+      "Ici le Gris avance plus vite. Ne t'attarde pas."
+    ],
+    "amber_prism": [
+      "Les miroirs du désert sont brisés — mais la lumière, non."
+    ],
+    "sapphire_intro": [
+      "L'océan de verre. Chaque vague est une note figée.",
+      "Le Gris a déjà bu la moitié de ce domaine."
+    ],
+    "sapphire_creature": [
+      "Une raie prismatique. Elle chantait, avant."
+    ],
+    "sapphire_prism": [
+      "Trois prismes. Le faisceau doit descendre, pas monter."
+    ],
+    "sapphire_final": [
+      "J'entends le Gris respirer. Il respire comme moi.",
+      "Il respire... exactement comme moi."
+    ]
+  },
+  "guardianAwake": {
+    "scarlet": [
+      "IGNIS ouvre les yeux : « Tu as gardé le rouge, Tisseuse. »",
+      "« Alors le monde n'est pas encore beige. »"
+    ],
+    "amber": [
+      "SOLARA se lève : « Le Gris te suit comme une ombre te suit. »",
+      "« As-tu regardé, une fois, ce qu'il avait comme visage ? »"
+    ],
+    "sapphire": [
+      "ABYSSE murmure : « Le Gris n'absorbe pas. Il se souvient. »",
+      "« Il se souvient de tout ce que tu as refusé d'être. »"
+    ]
+  },
+  "grayVoices": [
+    "…tu m'as laissé derrière.",
+    "…je suis la couleur que tu n'as pas voulue.",
+    "…reviens.",
+    "…nous étions une."
+  ],
+  "gameOver": [
+    "Iris se dissout dans le beige.",
+    "Le monde ne meurt pas dans le noir."
+  ],
+  "ending": [
+    "Le Gris n'est pas un ennemi.",
+    "C'est ce qui reste d'Iris : le fragment qu'elle a refoulé.",
+    "Elle ouvre les bras. Elle l'absorbe.",
+    "Huitième couleur : soi-même."
+  ]
+}

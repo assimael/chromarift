@@ -1,0 +1,20 @@
+{
+  "name": "chromarift",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "description": "CHROMARIFT — prototype jouable : puzzle/aventure chromatique (Phaser 3 + TypeScript + Vite)",
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5"
+  },
+  "private": true,
+  "type": "module"
+}

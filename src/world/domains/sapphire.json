@@ -1,0 +1,66 @@
+{
+  "id": "sapphire",
+  "name": "SAPHIR",
+  "subtitle": "Domaine III — l'océan de verre",
+  "width": 3200,
+  "height": 900,
+  "spawn": { "x": 130, "y": 760 },
+  "sky": ["#04122e", "#1a6fb5"],
+  "accent": "#2fa8ff",
+  "tonic": 98,
+  "musicMode": "liquid",
+  "gray": { "startX": -300, "speed": 30, "pressure": 1.25 },
+  "objects": [
+    { "type": "platform", "x": 0, "y": 840, "w": 3200, "h": 60 },
+    { "type": "story", "x": 190, "y": 760, "id": "sapphire_intro" },
+
+    { "type": "source", "x": 300, "y": 795, "color": "blue" },
+    {
+      "type": "platform",
+      "x": 520,
+      "y": 780,
+      "w": 150,
+      "h": 22,
+      "accepts": "red",
+      "effect": "rise",
+      "rise": 240
+    },
+    { "type": "source", "x": 420, "y": 795, "color": "red" },
+    { "type": "wall", "x": 780, "y": 600, "w": 40, "h": 240 },
+    { "type": "platform", "x": 820, "y": 600, "w": 260, "h": 20 },
+
+    { "type": "wall", "x": 1300, "y": 470, "w": 40, "h": 310 },
+    {
+      "type": "creature",
+      "x": 1321,
+      "y": 812,
+      "accepts": "blue",
+      "effect": "liquefy",
+      "label": "Raie prismatique figée"
+    },
+    { "type": "story", "x": 1180, "y": 780, "id": "sapphire_creature" },
+
+    { "type": "source", "x": 1500, "y": 795, "color": "red" },
+    { "type": "source", "x": 1580, "y": 795, "color": "blue" },
+    { "type": "prism", "x": 1820, "y": 806, "spin": -1 },
+    { "type": "prism", "x": 1820, "y": 500, "spin": 1 },
+    { "type": "prism", "x": 2100, "y": 500, "spin": 1 },
+    { "type": "lock", "x": 2100, "y": 700, "color": "violet", "group": "gateC" },
+    { "type": "gate", "x": 2200, "y": 480, "w": 40, "h": 360, "group": "gateC" },
+    { "type": "story", "x": 1700, "y": 780, "id": "sapphire_prism" },
+
+    { "type": "source", "x": 2320, "y": 795, "color": "red" },
+    { "type": "source", "x": 2400, "y": 795, "color": "yellow" },
+    { "type": "source", "x": 2480, "y": 795, "color": "blue" },
+    { "type": "platform", "x": 2600, "y": 650, "w": 150, "h": 20 },
+    {
+      "type": "guardian",
+      "x": 2900,
+      "y": 460,
+      "sequence": ["blue", "white"],
+      "label": "ABYSSE, Gardien de Saphir"
+    },
+    { "type": "story", "x": 3050, "y": 780, "id": "sapphire_final" },
+    { "type": "exit", "x": 3140, "y": 790 }
+  ]
+}
