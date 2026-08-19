@@ -224,6 +224,7 @@ export function loadDomain(
           "crystal",
         ) as Phaser.Physics.Arcade.Image;
         source.setOrigin(0.5, 1);
+        source.setScale(0.5);
         source.setTint(COLORS[color].hex);
         source.setDepth(14);
         source.setBlendMode(Phaser.BlendModes.ADD);

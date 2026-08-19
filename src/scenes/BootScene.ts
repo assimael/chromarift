@@ -8,6 +8,13 @@ export class BootScene extends Phaser.Scene {
     super("BootScene");
   }
 
+  preload(): void {
+    this.load.image("iris-body", "assets/sprites/iris.png");
+    this.load.image("creature", "assets/sprites/creature.png");
+    this.load.image("guardian", "assets/sprites/guardian.png");
+    this.load.image("crystal", "assets/sprites/crystal.png");
+  }
+
   create(): void {
     buildTextures(this);
 

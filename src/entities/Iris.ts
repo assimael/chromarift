@@ -33,10 +33,11 @@ export class Iris extends Phaser.Physics.Arcade.Sprite {
 
     this.setDepth(30);
     this.setOrigin(0.5);
+    this.setScale(0.5);
     this.setBounce(0);
     this.setCollideWorldBounds(true);
-    this.body?.setSize(24, 40);
-    (this.body as Phaser.Physics.Arcade.Body).setOffset(3, 3);
+    this.body?.setSize(48, 88);
+    (this.body as Phaser.Physics.Arcade.Body).setOffset(8, 4);
 
     this.aura = scene.add
       .sprite(x, y, "aura")
